@@ -58,7 +58,7 @@ Os comandos abaixo foram preparados para o **PowerShell no Windows**. Em Linux o
 
 1. Clone o repositório e entre na pasta do projeto:
 ```powershell
-git clone https://github.com/mariana-santos1/TrendsIA-P1.git
+git clone https://github.com/mariana-santos1/TrendsIA-P1
 cd TrendsIA-P1
 ```
 2. Crie e ative um ambiente virtual:
