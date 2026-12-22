@@ -21,19 +21,15 @@ O projeto está organizado em três níveis de desenvolvimento:
 # Estrutura dos arquivos
 ```
 TrendsIA-P1/
-│
-├── prompts/
-│   └── classification_v1.md
-│
-├── tests/
-│   └── test_classification.py
-│
-├── .env.example
-├── .gitignore
+├── README.md
 ├── LICENSE
 ├── MEMORANDO_TECNICO.md
-├── README.md
-└── requirements.txt
+├── requirements.txt
+├── .env.example
+├── prompts/
+│   └── classification_v1.md
+└── tests/
+    └── test_classification.py
 ```
 
 # Ferramentas utilizadas
