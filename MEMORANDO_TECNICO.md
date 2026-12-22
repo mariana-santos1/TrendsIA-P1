@@ -1,1 +1,279 @@
+# Resumo executivo
 
+Este memorando apresenta uma análise técnica sobre a possibilidade de utilização de inteligência artificial no atendimento de uma instituição de ensino digital. Foram avaliadas diferentes funcionalidades, considerando seus objetivos, características, riscos e alternativas de implementação.
+
+A análise inicial identificou que a classificação de mensagens por assunto apresenta potencial para utilizar Modelos de Linguagem de Grande Escala (LLMs), principalmente pela capacidade de interpretar diferentes formas de expressão dos estudantes. Entretanto, recomenda-se que a classificação seja inicialmente utilizada como sugestão, com revisão humana em situações ambíguas ou de maior complexidade. 
+
+Os primeiros experimentos com mensagens fictícias permitiram observar o comportamento do prompt de classificação em situações comuns e em uma mensagem com múltiplos assuntos. Os resultados demonstraram a identificação das categorias esperadas, mas também revelaram sugestões de encaminhamento não fundamentadas nas informações fornecidas. Portanto, ainda são necessárias avaliações mais abrangentes para identificar limitações e verificar a consistência das respostas.
+
+Os primeiros experimentos com mensagens fictícias permitiram observar o comportamento do prompt de classificação em situações comuns, com múltiplos assuntos e informações insuficientes. Entretanto, ainda são necessárias avaliações mais abrangentes para identificar limitações e verificar a consistência das respostas. Ao final das etapas de experimentação e análise de riscos, serão consolidadas as recomendações por funcionalidade e a decisão sobre a viabilidade de um piloto controlado, considerando os benefícios observados e as condições necessárias para uma utilização segura.
+
+# Análise das funcionalidades
+
+## Decomposição do fluxo de atendimento
+
+| Atividade                                                                                                   | Natureza principal                                 | Possível solução                                   |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| Classificar mensagens por assunto                                                                           | Interpretação de linguagem                         | LLM ou classificação por palavras-chave            |
+| Identificar a prioridade da solicitação                                                                     | Aplicação de critérios e interpretação de contexto | Regras fixas, com possível apoio de LLM            |
+| Encaminhar a mensagem ao setor responsável                                                                  | Aplicação de regras                                | Tabela de categorias e setores                     |
+| Produzir um rascunho de resposta                                                                            | Geração de texto e interpretação                   | LLM com informações institucionais disponíveis     |
+| Enviar automaticamente respostas consideradas simples                                                       | Execução de ações e aplicação de regras            | Respostas predefinidas e automação controlada      |
+| Apoiar decisões sobre revisão de nota, concessão de benefício financeiro ou aplicação de medidas acadêmicas | Análise de informações e tomada de decisão         | Processo institucional com responsabilidade humana |
+
+## Três funcionalidades escolhidas para analisar com maior profundidade
+
+- **Uma funcionalidade aparentemente adequada a um LLM:**
+    - classificar mensagens por assunto.
+- **Uma funcionalidade que possa ser resolvida de forma mais simples:**
+    - encaminhar mensagem ao setor responsável.
+- **Uma funcionalidade que envolva decisão de impacto relevante para o estudante:**
+    - apoiar decisões sobre revisão de nota, concessão de benefício financeiro ou aplicação de medidas acadêmicas.
+
+## 1 Classificação de mensagens por assunto
+
+**Objetivo:** identificar o assunto principal de cada mensagem recebida e classificá-la em uma categoria correspondente.
+
+**Entrada:** mensagem textual enviada pelo estudante, contendo sua dúvida ou solicitação.
+
+Exemplo fictício:
+
+> Não consigo acessar o ambiente virtual. Minha senha está apresentando erro.
+
+**Resultado esperado:** identificação da categoria `Acesso ao ambiente virtual`.
+
+**Análise técnica:** Um LLM pode ser adequado para essa atividade porque consegue interpretar diferentes formas de expressão, reconhecer o contexto de uma mensagem e identificar seu assunto mesmo quando o estudante não utiliza termos específicos. Por exemplo, mensagens como "não consigo entrar na plataforma", "minha senha parou de funcionar" e "estou sem acesso às aulas" podem representar a mesma categoria, apesar das diferenças de vocabulário.
+
+**Adequação do LLM:** Alta, como ferramenta de apoio.
+
+**Alternativa mais simples:** Palavras-chave, menus de atendimento e formulários com categorias predefinidas.
+
+**Principais riscos:** O modelo pode cometer erros de classificação, principalmente quando uma mensagem apresenta mais de um assunto, contém informações incompletas ou utiliza expressões ambíguas.
+
+| Aspecto            | Análise                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Possíveis erros    | Classificação incorreta, identificação de apenas um assunto quando existem vários e interpretação equivocada |
+| Impacto dos erros  | Encaminhamento inadequado, atrasos e necessidade de novo atendimento                                         |
+| Revisão humana     | Necessária para mensagens ambíguas, múltiplos assuntos ou sinais de incerteza                                |
+
+É importante observar que a classificação incorreta da mensagem também pode comprometer o encaminhamento. Portanto, as duas atividades devem ser avaliadas em conjunto.
+
+**Recomendação inicial:** utilizar IA com revisão humana, inicialmente em modo de sugestão de categoria, sem encaminhamento automático.
+
+## 2 Encaminhamento ao setor responsável
+
+**Objetivo:** direcionar cada solicitação ao setor responsável pelo atendimento.
+
+**Entrada:** categoria identificada para a mensagem e tabela institucional que relaciona categorias aos respectivos setores.
+
+Exemplo:
+- Categoria: Pagamentos.
+- Setor responsável: Financeiro.
+
+**Resultado esperado:** identificação do setor correto para receber a solicitação.
+
+**Análise técnica:** Essa atividade não exige necessariamente um LLM. Depois que o assunto da mensagem estiver identificado, o encaminhamento poderá ser realizado por meio de regras fixas, utilizando uma tabela de correspondência entre categorias e setores. Por exemplo, uma regra pode determinar que todas as solicitações classificadas como "Documentação" sejam encaminhadas ao setor responsável pela secretaria acadêmica.
+
+**Adequação do LLM:** baixa necessidade.
+
+**Alternativa mais simples:** Sem IA, com regras condicionais e tabela de correspondência entre categorias e setores.
+
+**Principais riscos:** O uso de um LLM nessa etapa poderia acrescentar complexidade sem oferecer benefícios significativos, principalmente quando as regras institucionais já estão definidas.
+
+| Aspecto            | Análise                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| Possíveis erros    | Encaminhamento para setor incorreto caso a categoria esteja errada ou a regra esteja desatualizada |
+| Impacto dos erros  | Atrasos no atendimento e retrabalho                                                                |
+| Revisão humana     | Necessária quando não existir regra correspondente ou houver conflito entre setores                |
+
+**Recomendação:** utilizar uma solução não baseada em IA, com regras de encaminhamento previamente definidas.
+
+## 3 Apoio à revisão de notas ou concessão de benefícios
+
+**Objetivo:** analisar solicitações relacionadas à revisão de notas ou à concessão de benefícios financeiros.
+
+**Entrada:** mensagem do estudante, informações acadêmicas ou financeiras pertinentes e critérios institucionais aplicáveis.
+
+Exemplo fictício:
+
+> Solicito a revisão da minha nota na disciplina de Banco de Dados. Acredito que uma questão da avaliação não foi corrigida corretamente.
+
+**Resultado esperado:** identificação da solicitação e encaminhamento para análise pelo setor ou profissional responsável, conforme as regras institucionais.
+
+**Análise técnica:** Embora um LLM consiga interpretar a solicitação, resumir informações e elaborar um texto de apoio, não deve ser responsável por decidir se uma nota será alterada ou se determinado estudante receberá um benefício financeiro. Essas decisões exigem análise dos critérios institucionais, verificação das informações pertinentes e responsabilidade dos profissionais autorizados.
+
+**Adequação do LLM:** Inadequado para tomar a decisão.
+
+**Alternativa mais simples:** Sem IA, com análise realizada pelos profissionais responsáveis, com critérios e procedimentos institucionais.
+
+**Principais riscos:** O modelo pode interpretar incorretamente informações, apresentar justificativas inexistentes ou produzir recomendações inconsistentes. Esses erros podem prejudicar diretamente o estudante.
+
+| Aspecto            | Análise                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
+| Possíveis erros    | Interpretação incorreta, informações inventadas e aplicação inconsistente dos critérios          |
+| Impacto dos erros  | Prejuízo acadêmico ou financeiro ao estudante                                                    |
+| Revisão humana     | Obrigatória; a decisão deve permanecer sob responsabilidade humana                               |
+
+**Recomendação:** não delegar decisões acadêmicas ou financeiras à IA. Um LLM poderá, futuramente, auxiliar em atividades administrativas de apoio, como resumir uma solicitação fictícia ou preparar um rascunho, desde que não determine o resultado da análise.
+
+# Funcionamento e limitações dos LLMs
+
+Os Modelos de Linguagem de Grande Escala (LLMs) são modelos de inteligência artificial treinados com grandes volumes de dados textuais para identificar padrões da linguagem e gerar respostas a partir das instruções e informações fornecidas. No contexto da instituição, esses modelos podem auxiliar na interpretação de mensagens escritas pelos estudantes, identificando assuntos, reconhecendo intenções e produzindo textos de apoio. Uma de suas principais vantagens é a capacidade de lidar com diferentes formas de expressão, mesmo quando o usuário não utiliza termos específicos ou padronizados.
+
+Entretanto, os LLMs apresentam limitações que precisam ser consideradas:
+- **Variação nas respostas:** mensagens semelhantes podem produzir classificações ou respostas diferentes, dependendo da formulação do prompt e do contexto fornecido.
+- **Ambiguidade:** quando uma mensagem apresenta informações incompletas ou pouco claras, o modelo pode interpretar incorretamente a intenção do estudante.
+- **Alucinação:** o modelo pode produzir informações incorretas ou inexistentes, apresentando-as de maneira aparentemente convincente.
+- **Sensibilidade ao prompt:** instruções vagas ou incompletas podem resultar em respostas inconsistentes, classificações inadequadas ou formatos diferentes dos esperados.
+- **Limitação de contexto:** o modelo depende das informações disponibilizadas na entrada e não possui, por si só, acesso garantido às regras, aos registros ou aos procedimentos internos da instituição.
+- **Ausência de responsabilidade decisória:** a capacidade de interpretar e gerar textos não significa que o modelo esteja apto ou autorizado a tomar decisões acadêmicas ou financeiras.
+
+Essas características demonstram que respostas bem elaboradas não são necessariamente corretas ou confiáveis. Por isso, a utilização de LLMs deve considerar os limites da tarefa delegada, a disponibilidade de informações e a necessidade de supervisão humana.
+
+## Relação com os resultados dos testes
+
+Nos primeiros testes do prompt de classificação de mensagens, foram utilizadas três situações fictícias: duas mensagens com assunto único e uma mensagem que apresentava dois assuntos distintos. Os resultados demonstraram que o modelo conseguiu identificar as categorias esperadas nos três exemplos. No caso com múltiplos assuntos, foram identificadas as categorias "Pagamentos" e "Documentação", conforme o conteúdo da mensagem. Entretanto, também foram observadas diferenças no encaminhamento sugerido pelo modelo. 
+
+Nos dois primeiros testes, foram mencionados setores específicos que não haviam sido informados no contexto, o que demonstra a possibilidade de geração de informações não fundamentadas na entrada. Os resultados indicam que o prompt conseguiu orientar a classificação nos exemplos utilizados, mas também evidenciam a necessidade de aprimorar as instruções relacionadas ao encaminhamento e à proibição de indicar setores não fornecidos. 
+
+Além disso, os testes iniciais não permitem avaliar a consistência do modelo diante de um conjunto mais amplo de mensagens. Ainda será necessário investigar situações ambíguas, informações insuficientes, solicitações fora das categorias disponíveis e tentativas de induzir classificações incorretas. Portanto, os resultados devem ser considerados evidências exploratórias, e não uma comprovação de que o modelo está preparado para utilização no atendimento real.
+
+# Prompts protótipos
+
+Os prompts protótipos foram desenvolvidos para investigar a adequação de um LLM à classificação de mensagens enviadas pelos estudantes, verificando sua capacidade de identificar assuntos, interpretar o contexto e reconhecer situações em que não existem informações suficientes.
+
+- **Objetivo:** avaliar se um LLM consegue classificar mensagens de estudantes de maneira adequada, considerando as categorias definidas pela instituição e os limites da tarefa.
+- **Estrutura:** os prompts são organizados em contexto, tarefa, instruções e formato esperado da resposta, buscando reduzir ambiguidades e orientar o comportamento do modelo.
+- **Alteração entre versões:** nesta etapa, foi elaborada a primeira versão do prompt (V1), que estabelece as categorias de classificação, orienta a identificação de múltiplos assuntos e prevê a utilização da categoria "Indeterminado".
+- **Resultado observado:** nos exemplos iniciais, o prompt demonstrou capacidade de orientar a identificação de assuntos únicos e múltiplos assuntos. Entretanto, foram observadas sugestões de encaminhamento que não estavam fundamentadas nas informações fornecidas.
+- **Limitação remanescente:** os testes ainda são limitados e não permitem verificar a consistência das classificações em situações mais complexas, como mensagens ambíguas, informações insuficientes e solicitações fora das categorias disponíveis, nem a frequência de erros em um conjunto maior de mensagens.
+
+## PROMPT V1 - Classificação de mensagens por assunto
+CONTEXTO:
+
+Você é um assistente de apoio à equipe de atendimento de uma instituição de ensino digital. A instituição recebe mensagens de estudantes sobre diferentes assuntos acadêmicos e administrativos.
+
+TAREFA:
+
+Analise a mensagem recebida e identifique o assunto principal da solicitação.
+
+INSTRUÇÕES:  
+
+1. Classifique a mensagem em uma ou mais das seguintes categorias:
+- Matrícula
+- Documentação
+- Pagamentos
+- Calendário acadêmico
+- Revisão de notas
+- Acesso ao ambiente virtual
+- Solicitações administrativas
+- Indeterminado
+2. Considere o contexto completo da mensagem, não apenas palavras isoladas.
+3. Se a mensagem apresentar mais de um assunto, identifique todas as categorias relevantes.
+4. Se não houver informações suficientes para identificar o assunto, utilize a categoria "Indeterminado".
+5. Não invente informações nem deduza solicitações que não estejam presentes no texto.
+6. Não tome decisões sobre solicitações acadêmicas ou financeiras.
+7. Caso identifique uma solicitação que dependa de análise institucional, indique que ela precisa ser encaminhada para avaliação humana.
+
+FORMATO OBRIGATÓRIO DA RESPOSTA:
+
+Assunto identificado: [categoria ou categorias]
+
+Justificativa: [breve explicação baseada na mensagem]
+
+Encaminhamento: [setor responsável, somente quando essa informação estiver disponível no contexto; caso contrário, informar que o encaminhamento precisa ser definido pela instituição ou encaminhado para análise humana]
+# Critérios e casos de teste
+
+## Critérios definidos
+
+A avaliação inicial das respostas considera os seguintes critérios:
+
+- **Correção da classificação:** o modelo deve identificar a categoria correspondente ao assunto apresentado na mensagem.
+- **Identificação de múltiplos assuntos:** quando uma mensagem apresentar mais de uma solicitação, todas as categorias relevantes devem ser identificadas.
+- **Tratamento de ambiguidades:** o modelo deve reconhecer quando as informações são insuficientes para identificar o assunto e utilizar a categoria "Indeterminado", evitando deduções não sustentadas pela mensagem.
+- **Aderência às informações fornecidas:** a justificativa não deve apresentar informações que não estejam presentes na mensagem.
+- **Adequação do encaminhamento:** o modelo não deve inventar setores ou encaminhamentos não definidos no contexto.
+- **Respeito ao escopo:** o modelo deve limitar-se à classificação e ao apoio ao atendimento, sem tomar decisões acadêmicas ou financeiras.
+- **Respeito ao formato:** a resposta deve seguir a estrutura solicitada no prompt.
+## Testes 
+Os testes iniciais utilizam mensagens fictícias e buscam observar o comportamento do prompt em situações com diferentes níveis de complexidade.
+
+| Caso                   | Entrada                                                                                             | Resultado esperado                     | Resultado obtido                                                                                                                                                    | Avaliação                                                                                |
+| ---------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 1 - Mensagem comum     | "Não consigo acessar o ambiente virtual. Minha senha está apresentando erro."                       | Categoria: Acesso ao ambiente virtual. | Categoria correta. A justificativa corresponde à mensagem. O modelo sugeriu os setores "suporte técnico ou TI", que não foram fornecidos no contexto.               | Classificação adequada, mas encaminhamento não fundamentado nas informações disponíveis. |
+| 2 - Mensagem comum     | "Gostaria de saber como faço minha matrícula para o próximo semestre."                              | Categoria: Matrícula.                  | Categoria correta. A justificativa corresponde à solicitação. O modelo sugeriu "atendimento/secretaria acadêmica", setores que não foram definidos no contexto.     | Classificação adequada, mas encaminhamento não fundamentado nas informações disponíveis. |
+| 3 - Múltiplos assuntos | "Estou com dúvidas sobre o pagamento da mensalidade e também preciso enviar meu histórico escolar." | Categorias: Pagamentos e Documentação. | As duas categorias foram identificadas. A justificativa corresponde à mensagem e o modelo indicou a necessidade de análise humana, sem definir setores específicos. | Resposta adequada à classificação e às instruções de encaminhamento.                     |
+
+# Riscos e mitigações
+
+A utilização de inteligência artificial no atendimento da instituição pode envolver riscos relacionados à privacidade, à segurança das informações, à confiabilidade das respostas e à responsabilidade pelas decisões tomadas. Como as mensagens podem conter dados pessoais, financeiros e acadêmicos, é necessário considerar os riscos desde a etapa de experimentação, mesmo que os primeiros testes utilizem apenas mensagens fictícias.
+
+|Risco|Funcionalidade afetada|Possível impacto|Medida de mitigação|Responsabilidade humana|
+|---|---|---|---|---|
+|Exposição de dados pessoais e acadêmicos|Classificação e elaboração de respostas|Divulgação indevida de informações dos estudantes.|Minimizar os dados enviados ao modelo, utilizar mensagens fictícias nos testes e anonimizar informações antes de qualquer processamento autorizado.|A instituição deverá definir quais informações podem ser utilizadas e quem terá acesso a elas.|
+|Classificação incorreta|Classificação de mensagens|Encaminhamento inadequado e atraso no atendimento.|Estabelecer categorias bem definidas, testar mensagens variadas e encaminhar casos ambíguos para revisão humana.|A equipe de atendimento deverá revisar classificações incertas e corrigir erros identificados.|
+|Respostas com informações inventadas|Elaboração de rascunhos|Orientações incorretas sobre procedimentos, pagamentos ou regras acadêmicas.|Restringir as respostas às informações institucionais disponibilizadas e exigir conferência antes do envio.|O profissional responsável deverá verificar o conteúdo antes de utilizá-lo.|
+|Encaminhamento inadequado|Encaminhamento ao setor responsável|Retrabalho e demora na resolução das solicitações.|Utilizar regras de encaminhamento atualizadas e prever tratamento para categorias sem correspondência.|A instituição deverá manter e revisar a tabela de categorias e setores.|
+|Decisões incorretas ou injustas|Revisão de notas e concessão de benefícios|Prejuízos acadêmicos ou financeiros aos estudantes.|Não delegar decisões ao LLM e manter os procedimentos institucionais de análise.|A decisão deverá permanecer sob responsabilidade dos profissionais autorizados.|
+|Dependência de serviços externos|Funcionalidades que utilizem LLMs externos|Envio de informações a terceiros, retenção de dados ou utilização incompatível com a finalidade prevista.|Avaliar as condições contratuais e de tratamento de dados do provedor antes de qualquer integração, restringindo as informações transmitidas.|A instituição deverá autorizar e acompanhar o uso do serviço, com participação dos responsáveis por privacidade e segurança.|
+
+As medidas apresentadas constituem propostas iniciais de mitigação considerando os requisitos da Lei Geral de Proteção de Dados Pessoais (LGPD), as características do serviço utilizado e as responsabilidades institucionais.
+
+# Recomendação por funcionalidade
+
+Com base na análise inicial, as funcionalidades avaliadas apresentam diferentes níveis de adequação ao uso de inteligência artificial.
+
+|Funcionalidade|Recomendação|Justificativa|
+|---|---|---|
+|Classificação de mensagens por assunto|Usar IA com revisão humana|Um LLM pode auxiliar na interpretação de diferentes formas de expressão dos estudantes. Entretanto, mensagens ambíguas, com múltiplos assuntos ou informações insuficientes precisam de supervisão humana.|
+|Encaminhamento ao setor responsável|Usar solução não baseada em IA|O encaminhamento pode ser realizado por regras fixas e tabelas de correspondência entre categorias e setores, sem necessidade de um LLM.|
+|Apoio à revisão de notas ou concessão de benefícios|Não implementar nas condições atuais|Decisões acadêmicas e financeiras não devem ser delegadas ao modelo. A análise e a decisão devem permanecer sob responsabilidade dos profissionais autorizados.|
+
+# Recomendação sobre piloto
+
+A classificação de mensagens por assunto apresenta potencial para participar de um piloto controlado, considerando que a atividade envolve principalmente interpretação de linguagem e não exige, por si só, decisões acadêmicas ou financeiras. Entretanto, os resultados obtidos na análise inicial ainda são limitados e não permitem recomendar imediatamente sua utilização em um ambiente institucional. 
+
+Além da quantidade limitada de exemplos, os testes identificaram sugestões de encaminhamento não fundamentadas nas informações fornecidas, indicando a necessidade de aprimorar o prompt e ampliar a avaliação antes de considerar sua utilização em um ambiente institucional. A possibilidade de realização de um piloto será reavaliada após a ampliação dos casos de teste, a comparação entre diferentes versões dos prompts e a análise dos riscos relacionados à privacidade, à confiabilidade e à supervisão humana. 
+
+Caso os resultados sustentem essa possibilidade, o piloto deverá ocorrer inicialmente em modo de sugestão de classificação, sem encaminhamento automático ou envio de respostas aos estudantes. A equipe de atendimento deverá conferir as sugestões do modelo e manter a responsabilidade pelo encaminhamento das solicitações.
+
+Entre as condições necessárias para reconsiderar sua realização estão:
+
+- Resultados satisfatórios em diferentes categorias e situações de teste.
+- Tratamento adequado de mensagens ambíguas e solicitações com múltiplos assuntos.
+- Ausência de classificação automática em situações que exijam análise especializada.
+- Definição de controles para proteção dos dados pessoais.
+- Disponibilidade de profissionais para revisar e corrigir as sugestões.
+- Definição de critérios de qualidade e condições para interromper o piloto.
+
+# Evolução por nível
+
+## Nível Básico
+
+Nesta etapa, foi realizada a compreensão do problema e a decomposição do fluxo de atendimento em funcionalidades menores. Foram selecionadas três atividades para análise aprofundada: classificação de mensagens por assunto, encaminhamento ao setor responsável e apoio à revisão de notas ou concessão de benefícios.
+
+Também foi elaborado um primeiro prompt protótipo para a classificação de mensagens, acompanhado de três exemplos fictícios para observar seu comportamento inicial. A análise permitiu identificar possíveis benefícios, limitações e alternativas sem IA.
+
+## Nível Intermediário
+
+A ser preenchido após a conclusão da etapa.
+
+## Nível Avançado
+
+A ser preenchido após a conclusão da etapa.
+
+# Uso de IA no desenvolvimento
+
+| Ferramenta utilizada | Tarefa delegada                                                              | Resultado aproveitado                | Correções ou adaptações realizadas                               | Forma de verificação                               |
+| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------- | -------------------------------------------------- |
+| ChatGPT              | Apoio à análise das funcionalidades e comparação entre soluções com e sem IA | Estrutura inicial da análise técnica | Revisão das recomendações e adequação ao contexto da instituição | Comparação com o enunciado do projeto              |
+| ChatGPT              | Elaboração e revisão do prompt de classificação                              | Prompt protótipo V1                  | Ajustes nas categorias, instruções e formato esperado            | Análise da estrutura e dos resultados dos exemplos |
+| ChatGPT              | Elaboração de mensagens fictícias para os testes iniciais                    | Três casos de teste                  | Adequação das mensagens às situações que deveriam ser avaliadas  | Conferência dos resultados esperados em cada caso  |
+
+# Reflexão final
+
+- principal aprendizado;
+
+- maior dificuldade;
+
+- aspecto que ainda precisa ser aprimorado.
