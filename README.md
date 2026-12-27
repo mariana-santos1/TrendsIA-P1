@@ -28,6 +28,8 @@ TrendsIA-P1/
 ├── .env.example
 ├── prompts/
 │   └── classification_v1.md
+│   └── classification_v2.md
+│   └── classification_v3.md
 └── tests/
     └── test_classification.py
 ```
@@ -50,6 +52,7 @@ Os testes podem ser reproduzidos de duas maneiras: utilizando diretamente o prom
 2. Insira o conteúdo completo do arquivo `prompts/classification_v1.md`.
 3. Envie uma das mensagens fictícias apresentadas nos casos de teste do memorando técnico.
 4. Compare a resposta obtida com a classificação esperada e os critérios de avaliação definidos no projeto.
+
 ## Utilizando o script de testes
 
 ### Instalação
@@ -96,7 +99,12 @@ Com o ambiente virtual ativado e o arquivo `.env` configurado, execute o script 
 ```powershell
 python tests/test_classification.py
 ```
-O script executa três casos de teste fictícios definidos no próprio código e apresenta as respostas geradas pelo modelo. A avaliação da adequação dessas respostas é realizada separadamente, conforme os critérios definidos no memorando técnico.
+O script executa 12 casos de teste fictícios definidos no próprio código e apresenta as respostas geradas pelo modelo. A avaliação da adequação dessas respostas é realizada separadamente, conforme os critérios definidos no memorando técnico.
+
+Para alterar o prompt utilizado na execução dos testes, identifique o prompt na linha 43 do arquivo `test_classification.py`:
+```python
+PROMPT_PATH = BASE_DIR / "prompts" / "classification_v3.md"
+```
 
 **Observação:** a execução depende da disponibilidade do serviço e dos limites de utilização da API. Erros de conexão, indisponibilidade ou esgotamento de cota podem impedir a realização dos testes.
 
