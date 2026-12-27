@@ -149,39 +149,11 @@ Os prompts protótipos foram desenvolvidos para investigar a adequação de um L
 - **Limitação remanescente:** os testes ainda são limitados e não permitem verificar a consistência das classificações em situações mais complexas, como mensagens ambíguas, informações insuficientes e solicitações fora das categorias disponíveis, nem a frequência de erros em um conjunto maior de mensagens.
 
 ## PROMPT V1 - Classificação de mensagens por assunto
-CONTEXTO:
+Apresenta contexto, tarefa, instruções e o formato obrigatório de resposta. As instruções definem quais as categorias possíveis e regras para as respostas. O prompt contém instruções básicas para que o modelo identifique a tarefa e classifique as mensagens com base em categorias definidas. Não contém setores definidos para o encaminhamento.
 
-Você é um assistente de apoio à equipe de atendimento de uma instituição de ensino digital. A instituição recebe mensagens de estudantes sobre diferentes assuntos acadêmicos e administrativos.
+## PROMPT V2 - Classificação de mensagens por assunto
+Apresenta contexto, tarefa, instruções e o formato obrigatório de resposta. As instruções definem quais as categorias possíveis e regras para as respostas. O prompt apresenta uma definição mais precisa da tarefa para que o modelo identifique e classifique as mensagens com base em categorias definidas. Também acrescenta mais uma regra e não contém setores definidos para o encaminhamento.
 
-TAREFA:
-
-Analise a mensagem recebida e identifique o assunto principal da solicitação.
-
-INSTRUÇÕES:  
-
-1. Classifique a mensagem em uma ou mais das seguintes categorias:
-- Matrícula
-- Documentação
-- Pagamentos
-- Calendário acadêmico
-- Revisão de notas
-- Acesso ao ambiente virtual
-- Solicitações administrativas
-- Indeterminado
-2. Considere o contexto completo da mensagem, não apenas palavras isoladas.
-3. Se a mensagem apresentar mais de um assunto, identifique todas as categorias relevantes.
-4. Se não houver informações suficientes para identificar o assunto, utilize a categoria "Indeterminado".
-5. Não invente informações nem deduza solicitações que não estejam presentes no texto.
-6. Não tome decisões sobre solicitações acadêmicas ou financeiras.
-7. Caso identifique uma solicitação que dependa de análise institucional, indique que ela precisa ser encaminhada para avaliação humana.
-
-FORMATO OBRIGATÓRIO DA RESPOSTA:
-
-Assunto identificado: [categoria ou categorias]
-
-Justificativa: [breve explicação baseada na mensagem]
-
-Encaminhamento: [setor responsável, somente quando essa informação estiver disponível no contexto; caso contrário, informar que o encaminhamento precisa ser definido pela instituição ou encaminhado para análise humana]
 # Critérios e casos de teste
 
 ## Critérios definidos
