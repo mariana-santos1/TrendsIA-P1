@@ -40,7 +40,7 @@ if missing_settings:
     )
 
 # Carrega o prompt de classificação
-PROMPT_PATH = BASE_DIR / "prompts" / "classification_v1.md"
+PROMPT_PATH = BASE_DIR / "prompts" / "classification_v2.md"
 
 if not PROMPT_PATH.exists():
     raise FileNotFoundError(
@@ -65,6 +65,31 @@ TEST_CASES = [
         "id": 3,
         "message": "Estou com dúvidas sobre o pagamento da mensalidade e também preciso enviar meu histórico escolar.",
         "expected": "Pagamentos e Documentação"
+    },
+    {
+        "id": 4,
+        "message": "Como eu consigo uma declaração de que a minha matrícula está ativa?",
+        "expected": "Documentação e Solicitações administrativas"
+    },
+    {
+        "id": 5,
+        "message": "Que horas tem atendimento na unidade presencial?",
+        "expected": "Calendário acadêmico"
+    },
+    {
+        "id": 6,
+        "message": "Tenho uma dúvida sobre",
+        "expected": "Indeterminado"
+    },
+    {
+        "id": 7,
+        "message": "O transporte passa que horas?",
+        "expected": "Indeterminado"
+    },
+    {
+        "id": 8,
+        "message": "Gostaria de trocar de curso, é possível?",
+        "expected": "Solicitações administrativas"
     }
 ]
 
