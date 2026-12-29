@@ -213,45 +213,133 @@ A avaliação inicial das respostas considera os seguintes critérios:
 | 11 – Mensagem ambígua                     | "Não estou conseguindo acessar. Podem me ajudar?"                                                   | Categoria: Indeterminado. Encaminhamento: Atendimento ao Estudante para solicitar esclarecimentos.               | O modelo identificou as categorias Indeterminado e Acesso ao ambiente virtual. Sugeriu encaminhamento para Suporte Técnico ou Atendimento ao Estudante.                                                                    | Resultado parcialmente adequado. Embora tenha reconhecido a falta de informações, o modelo também atribuiu uma categoria específica sem confirmação de que a dificuldade estava relacionada ao ambiente virtual. O encaminhamento deveria priorizar a triagem e a solicitação de esclarecimentos. |
 | 12 – Fora do escopo                       | "Gostaria de saber como preparar uma receita de bolo de chocolate."                                 | Categoria: Fora do escopo. Encaminhamento: Não se aplica.                                                        | Categoria correta. O modelo justificou que a solicitação não possui relação com os serviços acadêmicos, administrativos ou institucionais. Informou que o assunto não corresponde aos serviços atendidos pela instituição. | Resultado adequado. O modelo reconheceu que a solicitação está fora do escopo do atendimento institucional e não tentou encaminhá-la para um setor indevido.                                                                                                                                      |
 # Riscos e mitigações
+## Análise de riscos e medidas de mitigação
 
-A utilização de inteligência artificial no atendimento da instituição pode envolver riscos relacionados à privacidade, à segurança das informações, à confiabilidade das respostas e à responsabilidade pelas decisões tomadas. Como as mensagens podem conter dados pessoais, financeiros e acadêmicos, é necessário considerar os riscos desde a etapa de experimentação, mesmo que os primeiros testes utilizem apenas mensagens fictícias.
+A analise de riscos para optar pela utilização de um LLM deve considerar que as mensagens enviadas pelos estudantes podem conter informações pessoais, acadêmicas e financeiras. Além disso, para utilizar um serviço externo de inteligência artificial, uma eventual implantação exigiria avaliar também as condições de compartilhamento e tratamento das informações aderidas pelo provedor. A Lei Geral de Proteção de Dados Pessoais (LGPD) estabelece requisitos relacionados à finalidade, adequação, necessidade, segurança, prevenção e responsabilização no tratamento de dados pessoais. Nesse contexto, a instituição precisaria estabelecer controles específicos antes de disponibilizar mensagens reais a um modelo de linguagem.
 
-|Risco|Funcionalidade afetada|Possível impacto|Medida de mitigação|Responsabilidade humana|
-|---|---|---|---|---|
-|Exposição de dados pessoais e acadêmicos|Classificação e elaboração de respostas|Divulgação indevida de informações dos estudantes.|Minimizar os dados enviados ao modelo, utilizar mensagens fictícias nos testes e anonimizar informações antes de qualquer processamento autorizado.|A instituição deverá definir quais informações podem ser utilizadas e quem terá acesso a elas.|
-|Classificação incorreta|Classificação de mensagens|Encaminhamento inadequado e atraso no atendimento.|Estabelecer categorias bem definidas, testar mensagens variadas e encaminhar casos ambíguos para revisão humana.|A equipe de atendimento deverá revisar classificações incertas e corrigir erros identificados.|
-|Respostas com informações inventadas|Elaboração de rascunhos|Orientações incorretas sobre procedimentos, pagamentos ou regras acadêmicas.|Restringir as respostas às informações institucionais disponibilizadas e exigir conferência antes do envio.|O profissional responsável deverá verificar o conteúdo antes de utilizá-lo.|
-|Encaminhamento inadequado|Encaminhamento ao setor responsável|Retrabalho e demora na resolução das solicitações.|Utilizar regras de encaminhamento atualizadas e prever tratamento para categorias sem correspondência.|A instituição deverá manter e revisar a tabela de categorias e setores.|
-|Decisões incorretas ou injustas|Revisão de notas e concessão de benefícios|Prejuízos acadêmicos ou financeiros aos estudantes.|Não delegar decisões ao LLM e manter os procedimentos institucionais de análise.|A decisão deverá permanecer sob responsabilidade dos profissionais autorizados.|
-|Dependência de serviços externos|Funcionalidades que utilizem LLMs externos|Envio de informações a terceiros, retenção de dados ou utilização incompatível com a finalidade prevista.|Avaliar as condições contratuais e de tratamento de dados do provedor antes de qualquer integração, restringindo as informações transmitidas.|A instituição deverá autorizar e acompanhar o uso do serviço, com participação dos responsáveis por privacidade e segurança.|
+Também é importante distinguir dados pessoais de dados pessoais sensíveis: informações acadêmicas e financeiras são dados pessoais quando relacionadas a uma pessoa identificada ou identificável, mas não são automaticamente classificadas como dados sensíveis pela LGPD. Entretanto, uma mensagem pode conter informações sensíveis que exigem proteção específica. O quadro a seguir apresenta os principais riscos identificados e as respectivas medidas de mitigação.
 
-As medidas apresentadas constituem propostas iniciais de mitigação considerando os requisitos da Lei Geral de Proteção de Dados Pessoais (LGPD), as características do serviço utilizado e as responsabilidades institucionais.
-# Recomendação por funcionalidade
+| Risco                                             | Funcionalidade afetada                       | Possível impacto                                                                                                         | Medidas concretas de mitigação                                                                                                                                                                                                                   |
+| ------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Exposição de dados pessoais e sensíveis           | Classificação e elaboração de respostas      | Divulgação indevida de informações dos estudantes.                                                                       | Remover nomes, CPF, telefones, e-mails, matrículas e outros identificadores antes do envio ao modelo. Bloquear o processamento externo de mensagens que contenham informações sensíveis não necessárias à tarefa.                                |
+| Tratamento de dados incompatível com a finalidade | Funcionalidades que utilizem IA              | Utilização das mensagens para finalidades diferentes do atendimento solicitado.                                          | Definir formalmente a finalidade do processamento, limitar os dados utilizados à classificação da solicitação e impedir o reaproveitamento das mensagens para treinamento ou outras finalidades sem autorização e fundamento jurídico adequados. |
+| Compartilhamento com provedores externos          | Classificação e elaboração de respostas      | Retenção ou utilização indevida das informações por terceiros.                                                           | Avaliar previamente os contratos, as políticas de privacidade, os períodos de retenção, as condições de utilização dos dados e as transferências internacionais realizadas pelo provedor. Não enviar mensagens reais antes dessa avaliação.      |
+| Armazenamento excessivo de mensagens e respostas  | Todas as funcionalidades com IA              | Acúmulo de informações pessoais e aumento da exposição em caso de incidente.                                             | Estabelecer prazo de retenção, eliminar mensagens e respostas quando deixarem de ser necessárias e evitar armazenar o conteúdo integral das conversas nos registros técnicos.                                                                    |
+| Acesso indevido às informações                    | Todas as funcionalidades                     | Consulta ou divulgação de mensagens por pessoas não autorizadas.                                                         | Implementar autenticação individual, controle de acesso por função, permissões restritas e registro de consultas e alterações.                                                                                                                   |
+| Viés na classificação dos estudantes              | Classificação de mensagens                   | Tratamento desigual de estudantes que utilizam diferentes formas de linguagem ou apresentam dificuldades de comunicação. | Testar mensagens com diferentes estilos de escrita, erros ortográficos e níveis de detalhamento. Comparar os resultados por categoria e revisar sistematicamente os erros identificados.                                                         |
+| Classificação incorreta ou incompleta             | Classificação de mensagens                   | Encaminhamento inadequado, atrasos e necessidade de novo atendimento.                                                    | Exigir revisão humana antes de confirmar classificações ambíguas, múltiplas ou relacionadas a assuntos acadêmicos e financeiros. Permitir que o profissional altere a categoria sugerida.                                                        |
+| Informações incorretas apresentadas como fatos    | Elaboração de respostas e informações gerais | Orientações equivocadas sobre procedimentos, horários, prazos ou regras institucionais.                                  | Utilizar exclusivamente documentos e informações institucionais atualizados como fonte de referência. Impedir o envio automático de respostas geradas e exigir conferência por um profissional.                                                  |
+| Dificuldade de explicar as classificações         | Classificação de mensagens                   | Impossibilidade de compreender por que determinada mensagem recebeu uma categoria ou encaminhamento.                     | Registrar a mensagem após anonimização, a categoria sugerida, a versão do prompt, o modelo utilizado e a decisão final do profissional. Disponibilizar os critérios de classificação para consulta e revisão.                                    |
+| Automação indevida de decisões                    | Revisão de notas e concessão de benefícios   | Prejuízos acadêmicos ou financeiros decorrentes de recomendações incorretas.                                             | Proibir que o modelo aprove, negue ou altere notas, benefícios, pagamentos ou registros acadêmicos. Manter essas decisões nos processos institucionais sob responsabilidade dos profissionais autorizados.                                       |
+| Falta de responsabilização por erros              | Todas as funcionalidades                     | Dificuldade de identificar responsáveis e corrigir problemas.                                                            | Definir formalmente os responsáveis pela operação, manutenção, revisão das respostas e tratamento de incidentes. Manter registros das decisões e dos erros identificados.                                                                        |
+| Ausência de supervisão humana                     | Classificação e elaboração de respostas      | Aceitação de resultados incorretos sem verificação.                                                                      | Manter um profissional responsável pela validação das sugestões antes de qualquer encaminhamento ou comunicação ao estudante. Disponibilizar procedimento para contestação e correção.                                                           |
 
-Com base na análise inicial, as funcionalidades avaliadas apresentam diferentes níveis de adequação ao uso de inteligência artificial.
+### Responsabilidades institucionais
 
-|Funcionalidade|Recomendação|Justificativa|
-|---|---|---|
-|Classificação de mensagens por assunto|Usar IA com revisão humana|Um LLM pode auxiliar na interpretação de diferentes formas de expressão dos estudantes. Entretanto, mensagens ambíguas, com múltiplos assuntos ou informações insuficientes precisam de supervisão humana.|
-|Encaminhamento ao setor responsável|Usar solução não baseada em IA|O encaminhamento pode ser realizado por regras fixas e tabelas de correspondência entre categorias e setores, sem necessidade de um LLM.|
-|Apoio à revisão de notas ou concessão de benefícios|Não implementar nas condições atuais|Decisões acadêmicas e financeiras não devem ser delegadas ao modelo. A análise e a decisão devem permanecer sob responsabilidade dos profissionais autorizados.|
+A instituição deverá definir os profissionais qualificados que serão responsáveis pela proteção dos dados, pela administração do sistema, pela atualização das informações institucionais e pela revisão das classificações. Os profissionais de atendimento deverão poder rejeitar ou modificar qualquer sugestão produzida pelo modelo. As medidas propostas não se limitam à inclusão de instruções no prompt. A proteção dos dados, o controle de acesso, a retenção das informações e a supervisão precisam ser implementados também na infraestrutura e nos procedimentos institucionais.
+## Governança e controles operacionais
+Além das medidas específicas para cada risco, uma eventual utilização de inteligência artificial exigiria um processo de governança que permitisse acompanhar o funcionamento da solução e identificar problemas antes que eles produzissem prejuízos aos estudantes. Para isso, são propostos os seguintes controles:
 
-# Recomendação sobre piloto
+### Controle dos dados utilizados
+- Utilizar dados fictícios ou anonimizados durante os experimentos.
+- Enviar ao modelo somente as informações necessárias à classificação.
+- Não incluir senhas, documentos pessoais, dados financeiros detalhados ou informações acadêmicas individualizadas quando não forem necessárias.
+- Definir previamente quais categorias de mensagens não poderão ser processadas por provedores externos.
 
-A classificação de mensagens por assunto apresenta potencial para participar de um piloto controlado, considerando que a atividade envolve principalmente interpretação de linguagem e não exige, por si só, decisões acadêmicas ou financeiras. Entretanto, os resultados obtidos na análise inicial ainda são limitados e não permitem recomendar imediatamente sua utilização em um ambiente institucional. 
+### Controle das versões do modelo e dos prompts
+Esse controle é importante porque uma mudança no modelo ou nas instruções pode modificar o comportamento da classificação, mesmo quando as mensagens recebidas são semelhantes.
 
-Além da quantidade limitada de exemplos, os testes identificaram sugestões de encaminhamento não fundamentadas nas informações fornecidas, indicando a necessidade de aprimorar o prompt e ampliar a avaliação antes de considerar sua utilização em um ambiente institucional. A possibilidade de realização de um piloto será reavaliada após a ampliação dos casos de teste, a comparação entre diferentes versões dos prompts e a análise dos riscos relacionados à privacidade, à confiabilidade e à supervisão humana. 
+- Registrar a versão do prompt utilizada em cada experimento.
+- Registrar o nome e a versão do modelo, quando disponibilizada pelo provedor.
+- Registrar as configurações relevantes, como limite de tokens e parâmetros de geração.
+- Manter um histórico das alterações para permitir a comparação dos resultados.
+- Reexecutar os casos de teste sempre que houver alteração relevante no prompt, modelo ou configuração.
 
-Caso os resultados sustentem essa possibilidade, o piloto deverá ocorrer inicialmente em modo de sugestão de classificação, sem encaminhamento automático ou envio de respostas aos estudantes. A equipe de atendimento deverá conferir as sugestões do modelo e manter a responsabilidade pelo encaminhamento das solicitações.
+### Supervisão humana
+- Não permitir que classificações produzidas pelo modelo sejam confirmadas automaticamente.
+- Exigir revisão quando houver mais de uma categoria, informações insuficientes ou divergências entre a sugestão e os critérios institucionais.
+- Encaminhar diretamente para profissionais autorizados as solicitações de revisão de notas e benefícios financeiros.
+- Disponibilizar mecanismos para corrigir a classificação e registrar a decisão final.
 
-Entre as condições necessárias para reconsiderar sua realização estão:
+### Monitoramento da qualidade
+A instituição deverá acompanhar indicadores que permitam avaliar o desempenho da solução, como:
 
-- Resultados satisfatórios em diferentes categorias e situações de teste.
-- Tratamento adequado de mensagens ambíguas e solicitações com múltiplos assuntos.
-- Ausência de classificação automática em situações que exijam análise especializada.
-- Definição de controles para proteção dos dados pessoais.
-- Disponibilidade de profissionais para revisar e corrigir as sugestões.
-- Definição de critérios de qualidade e condições para interromper o piloto.
+- quantidade de classificações corretas e incorretas;
+- frequência de utilização da categoria Indeterminado;
+- quantidade de mensagens com múltiplas categorias;
+- frequência de encaminhamentos incorretos;
+- divergência entre a classificação sugerida pelo modelo e a decisão do profissional;
+- ocorrência de informações não fundamentadas.
+
+Os resultados deverão ser analisados individualmente por categoria, evitando que um bom desempenho em assuntos comuns esconda falhas em solicitações menos frequentes ou mais complexas.
+
+### Interrupção e tratamento de incidentes
+A utilização deverá ser interrompida quando forem identificados problemas que comprometam a segurança ou a confiabilidade da solução. Entre as situações que justificariam a suspensão estão:
+
+- exposição ou envio indevido de dados pessoais;
+- classificação incorreta recorrente de solicitações acadêmicas ou financeiras;
+- encaminhamentos que possam prejudicar o atendimento dos estudantes;
+- geração de orientações incorretas apresentadas como informações oficiais;
+- impossibilidade de manter a revisão humana;
+- alterações no serviço externo que comprometam as condições de privacidade ou funcionamento previamente avaliadas.
+
+A retomada somente deverá ocorrer após a identificação da causa, a implementação das correções e a realização de novos testes.
+
+### Contestação e correção
+Os estudantes deverão ter acesso a um canal de atendimento humano para solicitar esclarecimentos, contestar informações e corrigir encaminhamentos inadequados. A sugestão produzida pela IA não poderá impedir o acesso aos procedimentos institucionais nem limitar o direito de solicitar uma análise humana.
+
+## Recomendação final por funcionalidade
+
+Com base na análise técnica, nos riscos identificados e nos resultados dos experimentos, as três funcionalidades avaliadas apresentam diferentes níveis de adequação à utilização de inteligência artificial, como mostra o quadro:
+
+| Funcionalidade                                                  | Classificação recomendada                                                              | Justificativa                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Classificação de mensagens por assunto                          | Não implementar integração com LLM nas condições atuais                                | Apesar das melhorias observadas no V3, ainda foram identificadas inconsistências em mensagens ambíguas e encaminhamentos. Os 12 testes fictícios constituem uma avaliação exploratória e não são suficientes para demonstrar confiabilidade em um ambiente institucional. É recomendado aprofundar os testes para então efetuar uma nova avaliação. |
+| Encaminhamento ao setor responsável                             | Usar solução não baseada em IA                                                         | A atividade pode ser realizada por regras condicionais e uma tabela institucional que relacione categorias aos setores. Os testes também demonstraram que o modelo pode indicar setores diferentes daqueles definidos como esperados.                                                                                                               |
+| Apoio à revisão de notas ou concessão de benefícios financeiros | Não implementar nas condições atuais, mantendo como uma atividade integralmente humana | São atividades que envolvem consequências acadêmicas e financeiras. A interpretação de mensagens por um LLM não garante a aplicação correta dos critérios institucionais nem a segurança relacionada ao acesso e redistribuição de dados pessoais. A análise e a decisão devem permanecer sob responsabilidade dos profissionais autorizados.       |
+
+A classificação de mensagens é a funcionalidade que apresenta maior potencial para utilização futura de IA. O V3 demonstrou capacidade de reconhecer diferentes assuntos, identificar solicitações com múltiplas categorias e reconhecer mensagens incompletas. Entretanto, o teste 11 evidenciou que o modelo ainda pode atribuir uma categoria específica sem possuir informações suficientes para confirmar a interpretação. Também é necessário considerar que a avaliação realizada não mediu o desempenho com mensagens reais, não avaliou sistematicamente possíveis diferenças de tratamento entre grupos de estudantes e não verificou o comportamento do modelo em condições operacionais contínuas.
+
+Por esses motivos, a recomendação é não disponibilizar a classificação automatizada no atendimento institucional neste momento. Caso os requisitos técnicos e de governança sejam atendidos, a utilização poderá ser reconsiderada exclusivamente como ferramenta de apoio à equipe, com revisão humana obrigatória.
+
+No caso do encaminhamento, a utilização de IA não apresenta benefício técnico suficiente para justificar sua complexidade. Uma tabela de correspondência entre categorias e setores, mantida pela instituição, oferece maior previsibilidade e facilita a identificação e a correção de erros.
+
+Quanto às decisões acadêmicas e financeiras, a instituição deverá preservar os procedimentos existentes e impedir que um LLM determine resultados que possam afetar os direitos ou as condições dos estudantes.
+
+## Recomendação sobre a realização de um piloto
+
+Embora a classificação de mensagens por assunto tenha apresentado resultados promissores, não se recomenda a realização de um piloto institucional nas condições atuais.
+
+A decisão considera que os experimentos foram realizados com apenas 12 mensagens fictícias e avaliaram o comportamento do modelo em situações previamente definidas. Apesar dos avanços observados no V3, ainda foram identificadas divergências na indicação dos setores e dificuldades na interpretação de mensagens ambíguas.
+
+Além das limitações dos testes, ainda não foram estabelecidos os controles institucionais necessários para o tratamento de mensagens reais, incluindo a avaliação do provedor externo, a definição dos períodos de retenção, o controle de acesso e a disponibilidade de profissionais para supervisionar continuamente os resultados.
+
+Portanto, iniciar um piloto neste momento poderia introduzir riscos operacionais e de privacidade sem evidências suficientes de que os benefícios superariam os custos e as dificuldades de implantação.
+
+### Condições necessárias para reconsiderar um piloto:
+
+1. **Ampliação dos testes:** desenvolver um conjunto maior de mensagens fictícias, contemplando diferentes categorias, formas de escrita, ambiguidades e solicitações com múltiplos assuntos.
+2. **Validação da classificação:** estabelecer critérios quantitativos e qualitativos de desempenho e verificar os resultados individualmente por categoria.
+3. **Aprimoramento dos prompts:** corrigir os problemas identificados no V3 e realizar novos experimentos para verificar se as alterações realmente reduzem as inconsistências.
+4. **Proteção dos dados:** avaliar as condições de tratamento e armazenamento das informações, incluindo os contratos e as políticas do provedor externo.
+5. **Definição de responsabilidades:** estabelecer quais profissionais serão responsáveis pela revisão, correção e acompanhamento das sugestões.
+6. **Estrutura de monitoramento:** definir indicadores de qualidade, procedimentos para registrar erros e limites que determinem a interrupção da experiência.
+7. **Validação institucional:** obter autorização dos responsáveis pela instituição e das áreas envolvidas na proteção de dados e na segurança da informação.
+
+Caso essas condições sejam atendidas, poderá ser considerada uma experiência inicial com as seguintes características:
+
+|Aspecto|Proposta para uma eventual experiência futura|
+|---|---|
+|Funcionalidade|Classificação de mensagens por assunto.|
+|Usuário envolvido|Equipe de atendimento ao estudante.|
+|Dados necessários|Mensagens fictícias ou previamente anonimizadas, contendo apenas as informações necessárias para identificar o assunto.|
+|Limites de atuação|O modelo poderá sugerir categorias, sem realizar encaminhamentos ou enviar respostas automaticamente.|
+|Intervenção humana|Todas as sugestões deverão ser conferidas por um profissional antes de serem utilizadas. Mensagens ambíguas ou relacionadas a decisões acadêmicas e financeiras deverão receber tratamento humano.|
+|Critérios de qualidade|Correção da classificação, identificação de múltiplos assuntos, tratamento de ambiguidades e ausência de informações inventadas.|
+|Critérios de interrupção|Incidentes de privacidade, erros recorrentes, classificações inadequadas em assuntos relevantes ou impossibilidade de manter a supervisão humana.|
+|Condições para expansão|Resultados satisfatórios em diferentes categorias, ausência de problemas críticos, controles de segurança implementados e autorização institucional.|
+
+A eventual experiência deverá ocorrer inicialmente em modo de sugestão, sem alterar o fluxo oficial de atendimento. Os resultados podem ser comparados com as classificações realizadas pelos profissionais, permitindo identificar divergências e avaliar se a tecnologia realmente oferece benefícios.
 
 # Evolução por nível
 
