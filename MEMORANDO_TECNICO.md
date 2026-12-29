@@ -381,8 +381,8 @@ Por fim, concluiu-se que ainda não existem evidências e condições institucio
 
 # Reflexão final
 
-- principal aprendizado;
+- **Principal aprendizado:** compreendi que utilizar Inteligência Artificial exige mais que efetuar uma conexão e elaborar um prompt. É necessária uma análise responsável para definir se a IA é adequada à atividade e se a implementação vale o esforço computacional e adaptativo, tanto do código quando das pessoas envolvidas no processo. Também entendi que é necessário considerar as limitações e estabelecer mecanismos de controle para evitar que erros produzam consequências negativas para os usuários. 
 
-- maior dificuldade;
+- **Maior dificuldade:** a maior dificuldade que encontrei foi, além de analisar os resultados, elaborar os testes de maneira que eles pudessem refletir as características reais que o uso de um LLM teria ao ser implementado, para que eles não refletissem apenas cenários contrários ou favoráveis, com viés que poderiam afetar a minha decisão final de utilizar ou não a IA. 
 
-- aspecto que ainda precisa ser aprimorado.
+- **Aspecto que ainda precisa ser aprimorado:** a elaboração/escopo dos testes e a ampliação da análise. Também é possível considerar outros aspectos como as características de modelos específicos, o custo computacional, o tempo de adaptação dos funcionários da instituição e a opinião de estudantes quanto à eficiência das respostas oferecidas pelo LLM. 
