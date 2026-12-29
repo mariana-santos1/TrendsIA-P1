@@ -361,9 +361,16 @@ Todas as 12 chamadas à API produziram respostas, sem falhas técnicas. Entretan
 
 ## Nível Avançado
 
-A ser preenchido após a conclusão da etapa.
+Nesta etapa, foi realizada uma análise dos riscos éticos, legais e operacionais relacionados às funcionalidades avaliadas no projeto. Foram considerados aspectos como proteção de dados pessoais, compartilhamento de informações com provedores externos, confiabilidade das respostas, possibilidade de vieses, acesso indevido, responsabilidade por erros e necessidade de supervisão humana.
+
+Para cada risco identificado, foram propostas medidas concretas de mitigação, incluindo minimização e anonimização dos dados, controle de acesso, definição de períodos de retenção, registro das versões dos prompts e modelos, monitoramento dos resultados e procedimentos para correção e interrupção da utilização.
+
+Com base nos resultados dos experimentos e nas limitações identificadas, foram consolidadas as recomendações para cada funcionalidade. A classificação de mensagens foi considerada uma candidata à utilização futura de IA, mas não foi recomendada para implantação nas condições atuais. O encaminhamento ao setor responsável deverá utilizar regras fixas, enquanto decisões acadêmicas e financeiras deverão permanecer sob responsabilidade dos profissionais autorizados.
+
+Por fim, concluiu-se que ainda não existem evidências e condições institucionais suficientes para justificar um piloto controlado. Foram estabelecidos requisitos técnicos, operacionais e de governança que deverão ser atendidos antes de reconsiderar essa possibilidade.
 
 # Uso de IA no desenvolvimento
+
 | Ferramenta utilizada | Tarefa delegada                                                              | Resultado aproveitado                            | Correções ou adaptações realizadas                                                                                  | Forma de verificação                                                                    |
 | -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | ChatGPT              | Apoio à análise das funcionalidades e comparação entre soluções com e sem IA | Estrutura inicial da análise técnica             | Revisão das recomendações e adequação ao contexto da instituição                                                    | Comparação com o enunciado do projeto                                                   |
