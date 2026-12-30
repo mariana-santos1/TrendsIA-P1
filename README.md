@@ -114,7 +114,7 @@ O documento [MEMORANDO_TECNICO.md](MEMORANDO_TECNICO.md) apresenta a análise da
 
 # Vídeo de apresentação
 
-Link a ser disponibilizado após a gravação e publicação do vídeo de apresentação no YouTube.
+[Avaliação de uma Proposta de Uso de IA para uma Instituição de Ensino, TrendsIA P1 - Mariana Santos](https://youtu.be/DYmnFw-3DL4?si=leZteZ4xa95YLYlR)
 
 # Identificação do autor
 
