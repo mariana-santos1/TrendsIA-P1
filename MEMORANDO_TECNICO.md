@@ -6,7 +6,7 @@ A análise inicial identificou que a classificação de mensagens por assunto ap
 
 Os experimentos foram realizados com mensagens fictícias e envolveram três versões sucessivas do prompt de classificação. Os testes iniciais permitiram identificar problemas relacionados à indicação de setores não definidos no contexto, enquanto as versões seguintes incorporaram instruções mais detalhadas, categorias adicionais e uma relação de setores de referência. 
 
-Na avaliação mais recente, foram utilizados 12 casos fictícios, contemplando mensagens comuns, múltiplos assuntos, informações incompletas, situações ambíguas e solicitações fora do escopo. Os resultados demonstraram avanços na classificação, mas ainda apresentaram inconsistências em alguns encaminhamentos e na interpretação de mensagens ambíguas. As recomendações definitivas e a avaliação da viabilidade de um piloto controlado serão consolidadas na etapa avançada.
+Na avaliação mais recente, foram utilizados 12 casos fictícios, contemplando mensagens comuns, múltiplos assuntos, informações incompletas, situações ambíguas e solicitações fora do escopo. Os resultados demonstraram avanços na classificação, mas ainda apresentaram inconsistências em alguns encaminhamentos e na interpretação de mensagens ambíguas. As recomendações definitiva é de não utilizar IA com base na análise atual.
 
 # Análise das funcionalidades
 
